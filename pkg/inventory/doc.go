@@ -60,7 +60,10 @@
 //
 // Options.Namespaces limits Helm release and Argo CD Application reads to
 // explicit storage/Application namespaces. It does not constrain workload
-// destinations, which may differ from storage namespaces. When scoped, Argo CD
+// destinations, which may differ from storage namespaces. Flux stores every
+// AICR release in its HelmRelease namespace (default "flux-system"), not the
+// install namespace. A scoped Flux read must include that HelmRelease namespace
+// or it returns an empty result without an error. When scoped, Argo CD
 // cluster Secret reads use only Options.ArgoNamespaces (default "argocd"),
 // independently of Options.Namespaces. Setting Options.ArgoNamespaces requires
 // non-empty Options.Namespaces. To resolve named destinations, name every

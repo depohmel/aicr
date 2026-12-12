@@ -145,6 +145,9 @@ type Options struct {
 	// destination or operator-plan reads. When non-empty, Argo CD cluster Secret
 	// reads use only ArgoNamespaces (default "argocd"). Empty preserves
 	// cluster-wide reads. Entries must be distinct, nonempty namespace names.
+	// For Flux, include the HelmRelease namespace (default "flux-system"), where
+	// releases are stored rather than the install namespace, or the result is
+	// empty without an error.
 	// Unresolved named destinations fail confident matches and leave loose
 	// matches unproven. Resolving them requires list Secrets in ArgoNamespaces.
 	Namespaces []string

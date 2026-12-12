@@ -106,6 +106,8 @@ func TestReadReleasesInjectedClients(t *testing.T) {
 }
 
 func TestReadReleasesNamespaceScope(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name       string
 		namespaces []string
@@ -174,6 +176,8 @@ func TestReadReleasesNamespaceScope(t *testing.T) {
 }
 
 func TestReadReleasesPageBudget(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name           string
 		maxPages       int
@@ -231,6 +235,8 @@ func TestReadReleasesPageBudget(t *testing.T) {
 }
 
 func TestReadReleasesInvalidAccess(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name       string
 		namespaces []string
@@ -256,6 +262,8 @@ func TestReadReleasesInvalidAccess(t *testing.T) {
 }
 
 func TestReadReleasesKeepsOnlyPublicMetadata(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	for _, driver := range []string{"secrets", "configmaps"} {
 		t.Run(driver, func(t *testing.T) {
 			payload := encodeReleaseFixture(t, `{"namespace":"tenant-a","info":{"status":"deployed"},
@@ -288,6 +296,8 @@ func TestReadReleasesKeepsOnlyPublicMetadata(t *testing.T) {
 }
 
 func TestReadReleasesArgoAuxiliaryScope(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name     string
 		maxPages int
@@ -335,6 +345,8 @@ func TestReadReleasesArgoAuxiliaryScope(t *testing.T) {
 }
 
 func TestReadRemembersClusterSecretDenial(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name             string
 		laterName        string
@@ -386,6 +398,8 @@ func TestReadRemembersClusterSecretDenial(t *testing.T) {
 }
 
 func TestReadReleasesArgoInstanceNamespaceValidation(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name          string
 		namespaces    []string
@@ -415,6 +429,8 @@ func TestReadReleasesArgoInstanceNamespaceValidation(t *testing.T) {
 }
 
 func TestReadReleasesArgoSplitNamespaceAccess(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name       string
 		instance   string
@@ -460,6 +476,8 @@ func TestReadReleasesArgoSplitNamespaceAccess(t *testing.T) {
 }
 
 func TestReadReleasesNamedDestinationUsesOnlyInstanceSecrets(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	for _, instance := range []string{"argocd", "argocd-custom"} {
 		for _, namespaces := range [][]string{{"apps-only", instance}, {instance, "apps-only"}} {
 			for _, deny := range []bool{false, true} {
@@ -509,6 +527,8 @@ func TestReadReleasesNamedDestinationUsesOnlyInstanceSecrets(t *testing.T) {
 
 // Check the Continue token each namespace sends over the wire.
 func TestReadReleasesPagingAcrossNamespaces(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		name     string
 		deployer Deployer
@@ -599,6 +619,8 @@ func TestReadReleasesPagingAcrossNamespaces(t *testing.T) {
 }
 
 func TestReadReleasesArgoNotFoundBetweenNamespaces(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	for _, firstPageEmpty := range []bool{false, true} {
 		t.Run(fmt.Sprintf("first page empty=%t", firstPageEmpty), func(t *testing.T) {
 			dyn := argoClient()
@@ -693,6 +715,8 @@ func TestReadUsesCallerAccess(t *testing.T) {
 }
 
 func TestReadReleasesScopedDenials(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	tests := []struct {
 		deployer Deployer
 		resource string
@@ -788,6 +812,8 @@ func TestReadAccessBeforeListIn(t *testing.T) {
 }
 
 func TestReadReleasesScopedDestinationDiagnostics(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	for _, namespaces := range [][]string{nil, {"gitops", "gitops-alt"}} {
 		for _, deny := range []bool{false, true} {
 			t.Run(fmt.Sprintf("%v/deny=%t", namespaces, deny), func(t *testing.T) {
@@ -826,6 +852,8 @@ func TestReadReleasesScopedDestinationDiagnostics(t *testing.T) {
 }
 
 func TestReadReleasesUnscopedDestinationDiagnostics(t *testing.T) {
+	t.Setenv("KUBECONFIG", t.TempDir()+"/nonexistent")
+
 	for _, deny := range []bool{false, true} {
 		t.Run(fmt.Sprintf("deny=%t", deny), func(t *testing.T) {
 			dyn := argoClient(destinedTo(t, "cert-manager", "", "unknown-cluster"))
