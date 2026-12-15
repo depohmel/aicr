@@ -57,8 +57,8 @@ Today every committed pointer is `community`, published from a contributor fork 
 {/* BEGIN AICR-HEALTH */}
 ## Summary
 
-- Recipes: **87**
-- Pass: **87** · Warn: **0** · Fail: **0** · Unknown: **0**
+- Recipes: **89**
+- Pass: **89** · Warn: **0** · Fail: **0** · Unknown: **0**
 
 ## Recipes
 
