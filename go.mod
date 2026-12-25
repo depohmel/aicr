@@ -14,7 +14,7 @@ require (
 	github.com/distribution/reference v0.6.0
 	github.com/go-logr/logr v1.4.4
 	github.com/google/cel-go v0.31.0
-	github.com/google/gnostic-models v0.7.2
+	github.com/google/gnostic-models v0.7.3
 	github.com/google/go-containerregistry v0.22.1
 	github.com/google/uuid v1.6.0
 	github.com/in-toto/attestation v1.2.0
@@ -36,8 +36,8 @@ require (
 	github.com/theupdateframework/go-tuf/v2 v2.6.0
 	github.com/transparency-dev/formats v0.1.1
 	github.com/transparency-dev/merkle v0.0.2
-	github.com/urfave/cli/v3 v3.14.0
-	github.com/yuin/goldmark v1.8.7
+	github.com/urfave/cli/v3 v3.16.1
+	github.com/yuin/goldmark v1.8.8
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.60.0
 	golang.org/x/mod v0.43.0
